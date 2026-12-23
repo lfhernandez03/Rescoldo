@@ -1,0 +1,21 @@
+---
+interface Props {
+  titulo: string;
+  borrador?: boolean;
+}
+
+const { titulo, borrador = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    {borrador && <meta name="robots" content="noindex" />}
+    <title>{titulo}</title>
+  </head>
+  <body>
+    <main><slot /></main>
+  </body>
+</html>

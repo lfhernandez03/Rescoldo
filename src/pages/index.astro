@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const guerras = await getCollection('guerras');
+guerras.sort((a, b) => a.data.inicio.anio - b.data.inicio.anio);
+---
+
+<Base titulo="Rescoldo">
+  <h1>Rescoldo</h1>
+  <p>Cómo una guerra transforma a una sociedad y qué deja listo para la siguiente.</p>
+  <ul>
+    {
+      guerras.map(({ id, data }) => (
+        <li>
+          <a href={`/guerras/${id}`}>{data.titulo}</a> ({data.inicio.anio}-{data.fin.anio})
+          {!data.publicada && ' · Borrador'}
+        </li>
+      ))
+    }
+  </ul>
+</Base>

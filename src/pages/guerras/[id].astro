@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from 'astro:content';
+import Cita from '../../components/Cita.astro';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const guerras = await getCollection('guerras');
+  return guerras.map((guerra) => ({ params: { id: guerra.id }, props: { guerra } }));
+}
+
+const { guerra } = Astro.props;
+const { Content } = await render(guerra);
+const { titulo, publicada } = guerra.data;
+---
+
+<Base titulo={`${titulo} | Rescoldo`} borrador={!publicada}>
+  <h1>{titulo}</h1>
+  {!publicada && <p>Borrador</p>}
+  <Content components={{ Cita }} />
+</Base>

@@ -1,0 +1,20 @@
+---
+import { getEntry } from 'astro:content';
+
+interface Props {
+  fuente: string;
+  /** Déjala vacía si no se ha comprobado: se mostrará como pendiente. */
+  pagina?: string;
+}
+
+const { fuente, pagina = '' } = Astro.props;
+const entrada = await getEntry('fuentes', fuente);
+if (!entrada) throw new Error(`<Cita>: no existe la fuente "${fuente}"`);
+
+const { autores, titulo, anio, url } = entrada.data;
+const texto = `${autores.join(', ')}${anio ? ` (${anio})` : ''}`;
+---
+
+<cite class="cita">[{
+  url ? <a href={url} title={titulo}>{texto}</a> : <span title={titulo}>{texto}</span>
+}, {pagina ? `p. ${pagina}` : 'página por verificar'}]</cite>
